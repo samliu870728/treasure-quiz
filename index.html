@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寶藏測驗 - TreasureQuiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <div id="screen-home" class="screen active">
+            <div class="container">
+                <header>
+                    <h1>🗺️ 寶藏測驗</h1>
+                    <p>建立測驗，尋找寶藏！</p>
+                </header>
+                <div class="button-group">
+                    <button id="btn-create-quiz" class="btn btn-primary">建立新測驗</button>
+                    <button id="btn-load-quiz" class="btn btn-secondary" disabled>載入測驗</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Editor Screen -->
+        <div id="screen-editor" class="screen">
+            <div class="container">
+                <header>
+                    <h1>編輯測驗</h1>
+                </header>
+                
+                <div class="editor-section">
+                    <label for="quiz-name">測驗名稱</label>
+                    <input 
+                        type="text" 
+                        id="quiz-name" 
+                        class="input" 
+                        placeholder="輸入測驗名稱（例如：地理測驗）"
+                        maxlength="200">
+                    <div id="error-quiz-name" class="error-message"></div>
+                </div>
+
+                <div class="editor-section">
+                    <h2>問題列表</h2>
+                    <div id="questions-list" class="questions-list">
+                        <!-- Questions will be populated here -->
+                    </div>
+                    <button id="btn-add-question" class="btn btn-secondary">+ 添加問題</button>
+                </div>
+
+                <!-- Question Editor Sub-form (initially hidden) -->
+                <div id="question-editor" class="question-editor hidden">
+                    <h3>編輯問題</h3>
+                    
+                    <label for="question-text">問題文本</label>
+                    <textarea 
+                        id="question-text" 
+                        class="input" 
+                        placeholder="輸入問題文本"
+                        rows="3"
+                        maxlength="500"></textarea>
+                    <div id="error-question-text" class="error-message"></div>
+
+                    <fieldset>
+                        <legend>答案選項</legend>
+                        <div class="options-group">
+                            <div class="option-item">
+                                <input type="radio" id="correct-0" name="correct-answer" value="0">
+                                <input type="text" class="option-input" placeholder="選項 1" maxlength="200">
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="correct-1" name="correct-answer" value="1">
+                                <input type="text" class="option-input" placeholder="選項 2" maxlength="200">
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="correct-2" name="correct-answer" value="2">
+                                <input type="text" class="option-input" placeholder="選項 3" maxlength="200">
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="option-item">
+                                <input type="radio" id="correct-3" name="correct-answer" value="3">
+                                <input type="text" class="option-input" placeholder="選項 4" maxlength="200">
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+                        <div id="error-correct-answer" class="error-message"></div>
+                    </fieldset>
+
+                    <div class="button-group">
+                        <button id="btn-save-question" class="btn btn-primary">儲存問題</button>
+                        <button id="btn-delete-question" class="btn btn-danger" style="display: none;">刪除問題</button>
+                        <button id="btn-cancel-question" class="btn btn-secondary">取消</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-save-quiz" class="btn btn-primary">儲存測驗</button>
+                    <button id="btn-cancel-quiz" class="btn btn-secondary">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="screen-review" class="screen">
+            <div class="container">
+                <header>
+                    <h1>準備開始挑戰？</h1>
+                </header>
+                
+                <div class="review-card">
+                    <h2 id="review-quiz-name"></h2>
+                    <div class="review-stats">
+                        <p>問題數量：<strong id="review-question-count">0</strong></p>
+                        <p>寶藏地圖碎片：<strong id="review-map-pieces">0</strong></p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-edit-quiz-review" class="btn btn-secondary">編輯測驗</button>
+                    <button id="btn-start-challenge" class="btn btn-primary">開始挑戰</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="screen-game" class="screen">
+            <div class="container game-container">
+                <div class="game-header">
+                    <div class="progress-info">
+                        <span id="question-number">問題 1 of 5</span>
+                        <span id="score-display">分數：0</span>
+                    </div>
+                    <div class="map-progress">
+                        <span>寶藏地圖：</span>
+                        <div id="map-pieces-bar" class="map-pieces-bar">
+                            <!-- Map pieces will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-text"></h2>
+                    
+                    <fieldset class="options-fieldset">
+                        <legend>選擇答案</legend>
+                        <div class="game-options">
+                            <div class="option-radio">
+                                <input type="radio" id="option-0" name="answer" value="0">
+                                <label for="option-0" id="option-0-text"></label>
+                            </div>
+                            <div class="option-radio">
+                                <input type="radio" id="option-1" name="answer" value="1">
+                                <label for="option-1" id="option-1-text"></label>
+                            </div>
+                            <div class="option-radio">
+                                <input type="radio" id="option-2" name="answer" value="2">
+                                <label for="option-2" id="option-2-text"></label>
+                            </div>
+                            <div class="option-radio">
+                                <input type="radio" id="option-3" name="answer" value="3">
+                                <label for="option-3" id="option-3-text"></label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div id="feedback-container" class="feedback-container hidden">
+                        <div id="feedback-message" class="feedback-message"></div>
+                        <div id="correct-answer-reveal" class="correct-answer-reveal" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-confirm-answer" class="btn btn-primary" disabled>確認答案</button>
+                    <button id="btn-next-question" class="btn btn-primary hidden">下一個問題</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="screen-results" class="screen">
+            <div class="container">
+                <header>
+                    <h1>挑戰完成！</h1>
+                </header>
+                
+                <div class="results-card">
+                    <div class="final-score">
+                        <p id="score-text">最終分數：0 / 0</p>
+                        <p id="result-message"></p>
+                    </div>
+
+                    <div class="treasure-map-grid">
+                        <h3>你的寶藏地圖</h3>
+                        <div id="treasure-map" class="treasure-map">
+                            <!-- Map pieces will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="treasure-chest-container">
+                        <div id="treasure-chest" class="treasure-chest locked">
+                            🎁
+                        </div>
+                        <div id="chest-message" class="chest-message"></div>
+                        <button id="btn-open-treasure" class="btn btn-primary hidden">打開寶藏</button>
+                    </div>
+
+                    <div id="completion-message" class="completion-message hidden"></div>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-play-again" class="btn btn-primary">再玩一次</button>
+                    <button id="btn-home" class="btn btn-secondary">返回首頁</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

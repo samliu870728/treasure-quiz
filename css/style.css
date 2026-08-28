@@ -1,0 +1,928 @@
+/* ============================================================================
+   Reset and Base Styles
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#app {
+    width: 100%;
+    min-height: 100vh;
+    background: white;
+}
+
+/* ============================================================================
+   Screen Management
+   ============================================================================ */
+
+.screen {
+    display: none;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================================
+   Container and Layout
+   ============================================================================ */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.game-container {
+    max-width: 800px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #667eea;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #667eea;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* ============================================================================
+   Forms and Inputs
+   ============================================================================ */
+
+.input,
+.option-input,
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input:focus,
+.option-input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+legend {
+    font-weight: 600;
+    color: #333;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+/* ============================================================================
+   Sections
+   ============================================================================ */
+
+.editor-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.editor-section h2 {
+    font-size: 1.25rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* ============================================================================
+   Questions List
+   ============================================================================ */
+
+.questions-list {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    min-height: 100px;
+}
+
+.question-item {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.question-item:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.question-item-text {
+    flex: 1;
+}
+
+.question-item-number {
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.question-item-delete {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+
+.question-item-delete:hover {
+    background: #ff5252;
+}
+
+.no-questions {
+    padding: 2rem;
+    text-align: center;
+    color: #999;
+}
+
+/* ============================================================================
+   Question Editor
+   ============================================================================ */
+
+.question-editor {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.question-editor.hidden {
+    display: none;
+}
+
+.question-editor h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.options-group {
+    margin: 1rem 0;
+}
+
+.option-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.option-item input[type="radio"] {
+    width: 24px;
+    height: 24px;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.option-item .option-input {
+    margin: 0;
+}
+
+.option-item .error-message {
+    grid-column: 1 / -1;
+    margin: -1rem 0 0 0;
+}
+
+/* ============================================================================
+   Error Messages
+   ============================================================================ */
+
+.error-message {
+    display: none;
+    color: #ff6b6b;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #d0d0d0;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #ff6b6b;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #ff5252;
+    transform: translateY(-2px);
+}
+
+.btn.hidden {
+    display: none;
+}
+
+/* ============================================================================
+   Review Screen
+   ============================================================================ */
+
+.review-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.review-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.review-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.review-stats p {
+    font-size: 1.125rem;
+}
+
+.review-stats strong {
+    display: block;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================================================
+   Game Screen
+   ============================================================================ */
+
+.game-header {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.map-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+}
+
+.map-pieces-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.map-piece {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: #ddd;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.map-piece.unlocked {
+    background: #667eea;
+    color: white;
+}
+
+.question-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.question-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.options-fieldset {
+    border: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.options-fieldset legend {
+    margin-bottom: 1rem;
+}
+
+.game-options {
+    display: grid;
+    gap: 1rem;
+}
+
+.option-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option-radio input[type="radio"] {
+    width: 24px;
+    height: 24px;
+    margin-top: 0.25rem;
+    cursor: pointer;
+    accent-color: #667eea;
+    flex-shrink: 0;
+}
+
+.option-radio label {
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+    flex: 1;
+}
+
+.option-radio:hover:not(.disabled) {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.option-radio input[type="radio"]:checked + label {
+    font-weight: 600;
+}
+
+.option-radio.selected {
+    border-color: #667eea;
+    background: #f0f3ff;
+}
+
+.option-radio.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.feedback-container {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+.feedback-container.hidden {
+    display: none;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.feedback-correct {
+    background: #d4edda;
+    color: #155724;
+    border: 2px solid #28a745;
+}
+
+.feedback-correct .feedback-message {
+    color: #28a745;
+}
+
+.feedback-incorrect {
+    background: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+}
+
+.feedback-incorrect .feedback-message {
+    color: #dc3545;
+}
+
+.correct-answer-reveal {
+    padding: 1rem;
+    background: #d4edda;
+    border-radius: 6px;
+    border: 2px solid #28a745;
+    color: #155724;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   Results Screen
+   ============================================================================ */
+
+.results-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.final-score {
+    text-align: center;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 2rem;
+}
+
+.final-score p {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+#score-text {
+    font-weight: 600;
+    font-size: 1.75rem;
+    color: #667eea;
+}
+
+#result-message {
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #666;
+}
+
+.treasure-map-grid {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.treasure-map-grid h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.treasure-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.treasure-piece {
+    aspect-ratio: 1;
+    background: #ddd;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+    cursor: default;
+    border: 2px solid #999;
+}
+
+.treasure-piece.unlocked {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.treasure-chest-container {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.treasure-chest {
+    font-size: 4rem;
+    margin: 1rem 0;
+    animation: bobbing 2s ease-in-out infinite;
+}
+
+.treasure-chest.unlocked {
+    animation: bobbing 2s ease-in-out infinite, spin 0.5s ease-out;
+}
+
+@keyframes bobbing {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.chest-message {
+    font-size: 1.125rem;
+    color: #666;
+    margin: 1rem 0;
+    min-height: 1.5rem;
+}
+
+.completion-message {
+    text-align: center;
+    padding: 1.5rem;
+    background: #d4edda;
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    color: #155724;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.5rem 0;
+    animation: slideIn 0.5s ease-out;
+}
+
+.completion-message.hidden {
+    display: none;
+}
+
+/* ============================================================================
+   Responsive Design - Tablet (768px - 1023px)
+   ============================================================================ */
+
+@media (max-width: 1023px) and (min-width: 768px) {
+    .btn {
+        min-width: 120px;
+        flex: 0 1 calc(50% - 0.5rem);
+    }
+
+    .button-group {
+        gap: 0.75rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .options-group {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .question-container {
+        padding: 1.5rem;
+    }
+
+    .treasure-map {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================================================
+   Responsive Design - Mobile (320px - 767px)
+   ============================================================================ */
+
+@media (max-width: 767px) {
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    #app,
+    .screen {
+        min-height: 100vh;
+    }
+
+    .screen {
+        padding: 1rem 0.75rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    header p {
+        font-size: 0.875rem;
+    }
+
+    .btn {
+        min-width: 100px;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        flex: 1;
+    }
+
+    .button-group {
+        gap: 0.5rem;
+        margin: 1.5rem 0;
+    }
+
+    .input,
+    textarea {
+        padding: 0.6rem;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+
+    label {
+        font-size: 0.9rem;
+    }
+
+    .question-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .question-item-delete {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+
+    .options-group {
+        margin: 0.75rem 0;
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    .option-item {
+        grid-template-columns: auto 1fr;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+    }
+
+    .option-item .error-message {
+        margin: 0.5rem 0 0 0;
+    }
+
+    .question-editor {
+        padding: 1rem;
+    }
+
+    .question-editor h3 {
+        font-size: 1rem;
+    }
+
+    .game-header {
+        padding: 1rem;
+    }
+
+    .progress-info {
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .map-progress {
+        flex-wrap: wrap;
+    }
+
+    .map-pieces-bar {
+        flex-basis: 100%;
+        order: 3;
+        margin-top: 0.5rem;
+    }
+
+    .question-container {
+        padding: 1rem;
+    }
+
+    .question-container h2 {
+        font-size: 1.125rem;
+        margin-bottom: 1rem;
+    }
+
+    .game-options {
+        gap: 0.75rem;
+    }
+
+    .option-radio {
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+
+    .option-radio input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .review-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .review-card h2 {
+        font-size: 1.25rem;
+    }
+
+    .review-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .review-stats p {
+        font-size: 1rem;
+    }
+
+    .review-stats strong {
+        font-size: 1.75rem;
+    }
+
+    .results-card {
+        padding: 1rem;
+    }
+
+    .final-score p {
+        font-size: 1rem;
+    }
+
+    #score-text {
+        font-size: 1.5rem;
+    }
+
+    #result-message {
+        font-size: 1rem;
+    }
+
+    .treasure-chest {
+        font-size: 3rem;
+    }
+
+    .treasure-map {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .completion-message {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+    /* Prevent horizontal scroll on mobile */
+    body,
+    html {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    * {
+        max-width: 100%;
+    }
+}
+
+/* ============================================================================
+   Utility Classes
+   ============================================================================ */
+
+.hidden {
+    display: none !important;
+}

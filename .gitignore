@@ -1,0 +1,21 @@
+# OS-specific
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# IDE and Editor
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+*.log.*
